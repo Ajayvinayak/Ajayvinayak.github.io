@@ -81,7 +81,7 @@ document.title = me.name + " | Portfolio";
 ["name", "role", "about", "education"].forEach(k => $(k).textContent = me[k]);
 add($("links"), "a", "GitHub", me.github);
 add($("links"), "a", "LinkedIn", me.linkedin);
-add($("links"), "a", "Email me", "mailto:" + me.email);
+add($("links"), "a", "Email me", "https://mail.google.com/mail/?view=cm&fs=1&to=" + me.email);
 me.skills.forEach(s => add($("skills"), "li", s));
 me.experience.forEach(x => {
   const card = add($("experience"), "article", "");
