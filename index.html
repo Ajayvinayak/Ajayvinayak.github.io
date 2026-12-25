@@ -24,6 +24,7 @@ article{border-top:1px solid var(--line);padding:24px 0}
 iframe{display:block;width:100%;max-width:504px;height:600px;border:1px solid var(--line);margin:12px 0}
 ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 li{border:1px solid var(--gold);border-radius:4px;padding:4px 12px}
+img{display:block;width:100%;max-width:360px;border-radius:8px;margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -62,9 +63,9 @@ const me = {
     }
   ],
   projects: [
-    { title: "Multi Agent Warehouse Analysis", text: "AI-powered Data Investigation Platform using Snowflake, FastAPI, LangGraph, LangChain, and LlamaIndex.", link: "https://github.com/Ajayvinayak/Multi-Agent_warehouse_Analysis" },
-    { title: "Polar Ice Melting Prediction", text: "The project predicts future polar ice melt and freeze onset using a hybrid model combining SARIMA, LSTM, and Random Forest algorithms. Using NASA data (1979–2022", link: "https://github.com/Ajayvinayak/Polar-Ice-Melting-Prediction" },
-    { title: "Credit Card Fraud Detection Pipeline", text: "Built an end-to-end credit card fraud detection pipeline in Python", link: "https://github.com/Ajayvinayak/Credit-Card-Fraud-Detection-Pipeline-or-Credit-Card-Fraud-Detection-using-ML-Deep-Learning-" }
+    { title: "Multi Agent Warehouse Analysis", text: "AI-powered Data Investigation Platform using Snowflake, FastAPI, LangGraph, LangChain, and LlamaIndex.", link: "https://github.com/Ajayvinayak/Multi-Agent_warehouse_Analysis", image: "multi.png" },
+    { title: "Polar Ice Melting Prediction", text: "The project predicts future polar ice melt and freeze onset using a hybrid model combining SARIMA, LSTM, and Random Forest algorithms. Using NASA data (1979–2022)", link: "https://github.com/Ajayvinayak/Polar-Ice-Melting-Prediction", image: "polar.png" },
+    { title: "Credit Card Fraud Detection Pipeline", text: "Built an end-to-end credit card fraud detection pipeline in Python", link: "https://github.com/Ajayvinayak/Credit-Card-Fraud-Detection-Pipeline-or-Credit-Card-Fraud-Detection-using-ML-Deep-Learning-", image: "fraud.png" }
   ]
 };
 /* ===== STOP EDITING ===== */
@@ -96,6 +97,11 @@ me.experience.forEach(x => {
 });
 me.projects.forEach(p => {
   const card = add($("projects"), "article", "");
+  if (p.image) {
+    const img = add(card, "img", "");
+    img.src = p.image;
+    img.alt = p.title + " logo";
+  }
   add(card, "h3", p.title);
   add(card, "p", p.text).className = "muted";
   add(card, "a", "View code", p.link);
@@ -103,3 +109,4 @@ me.projects.forEach(p => {
 </script>
 </body>
 </html>
+
