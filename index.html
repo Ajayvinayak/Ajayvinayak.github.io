@@ -6,16 +6,16 @@
 <title>Portfolio</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f5f7fb;--ink:#14213d;--muted:#52607a;--accent:#2547d0;--on:#fff;--line:#d5dcea}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101a30;--ink:#edf1fa;--muted:#a9b5d0;--accent:#8fa8ff;--on:#101a30;--line:#2b3a5c}}
+:root{color-scheme:dark;--bg:#0b0b0c;--ink:#f5f5f5;--muted:#b0a89f;--accent:#d32f2f;--gold:#d4af37;--on:#fff;--line:#2a211b}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#faf8f5;--ink:#121212;--muted:#5a5248;--accent:#c62828;--gold:#b8921f;--on:#fff;--line:#e0d6c3}}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font:18px/1.6 "Source Sans 3",sans-serif}
 main{max-width:860px;margin:auto;padding:64px 24px}
 h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.1}
 h1{font-size:clamp(2.6rem,9vw,5rem);font-weight:800}
-h2{font-size:1.8rem;margin:64px 0 16px}
+h2{font-size:1.8rem;margin:64px 0 16px;color:var(--gold)}
 a{color:var(--accent)}
-.role{font-size:1.4rem;font-weight:600;margin:12px 0}
+.role{font-size:1.4rem;font-weight:600;margin:12px 0;color:var(--gold)}
 .muted{color:var(--muted);max-width:60ch}
 .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .links a{border:2px solid var(--accent);padding:8px 18px;border-radius:6px;text-decoration:none;font-weight:600}
@@ -23,7 +23,7 @@ a{color:var(--accent)}
 article{border-top:1px solid var(--line);padding:24px 0}
 iframe{display:block;width:100%;max-width:504px;height:600px;border:1px solid var(--line);margin:12px 0}
 ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-li{border:1px solid var(--line);border-radius:4px;padding:4px 12px}
+li{border:1px solid var(--gold);border-radius:4px;padding:4px 12px}
 </style>
 </head>
 <body>
@@ -45,26 +45,26 @@ li{border:1px solid var(--line);border-radius:4px;padding:4px 12px}
 <script>
 /* ===== EDIT ONLY THIS PART ===== */
 const me = {
-  name: "Your Name",
-  role: "Your role, e.g. Computer Science student",
-  about: "Two sentences about what you build and what kind of job you are looking for.",
-  github: "https://github.com/your-username",
-  linkedin: "https://linkedin.com/in/your-profile",
-  email: "you@example.com",
-  skills: ["HTML", "CSS", "JavaScript", "Git"],
-  education: "Your degree, your college, year of graduation",
+  name: "Ajay Vinayak",
+  role: "Computer Science Engineering Graduate (2026)",
+  about: "I build end-to-end AI, machine learning, and data engineering projects—from RAG engines and Text-to-SQL agents to real-time Snowflake pipelines—focused on measurable accuracy and practical reliability. I am looking for entry-level roles in Data Science, AI/ML Engineering, or Data Engineering where I can turn messy data and LLMs into production-ready systems.",
+  github: "https://github.com/Ajayvinayak",
+  linkedin: "https://www.linkedin.com/in/ajay-vinayak-y-68474224b/",
+  email: "ajayvianayak19@gmail.com",
+  skills: ["Python", "SQL", "Data Science", "Generative AI", "Data Anlaytics", "AWS", "Snowflake", "Databricks", "Machine Learning" ,"Database Management"],
+  education: "B.Tech (CSE with Big Data Analtyics), SRM Institute of Science and Technolgy, Ramapuram",
   experience: [
     {
-      title: "Your role, company or event",
-      text: "What you did and what you learned.",
-      post: "https://www.linkedin.com/posts/your-post-link",
+      title: "Data Analyst Intern, INDIA EDUCATION COLLECTIVE",
+      text: "The main objective of this work is to detect the reasons for the dropouts reasons and how to make them attend the classes regularly again. There are 63 reasons that have been reported for the dropouts of school students where most of the reasons are awry which affects the student's life, family, etc.",
+      post: "https://lnkd.in/p/dQnfPU8k",
       embed: ""  // optional: paste only the src link from LinkedIn's embed code
     }
   ],
   projects: [
-    { title: "Project one", text: "What it does, what you used, and what you did.", link: "https://github.com/your-username/project-one" },
-    { title: "Project two", text: "Mention a result if you have one.", link: "https://github.com/your-username/project-two" },
-    { title: "Project three", text: "A short, clear description.", link: "https://github.com/your-username/project-three" }
+    { title: "Multi Agent Warehouse Analysis", text: "AI-powered Data Investigation Platform using Snowflake, FastAPI, LangGraph, LangChain, and LlamaIndex.", link: "https://github.com/Ajayvinayak/Multi-Agent_warehouse_Analysis" },
+    { title: "Polar Ice Melting Prediction", text: "The project predicts future polar ice melt and freeze onset using a hybrid model combining SARIMA, LSTM, and Random Forest algorithms. Using NASA data (1979–2022", link: "https://github.com/Ajayvinayak/Polar-Ice-Melting-Prediction" },
+    { title: "Credit Card Fraud Detection Pipeline", text: "Built an end-to-end credit card fraud detection pipeline in Python", link: "https://github.com/Ajayvinayak/Credit-Card-Fraud-Detection-Pipeline-or-Credit-Card-Fraud-Detection-using-ML-Deep-Learning-" }
   ]
 };
 /* ===== STOP EDITING ===== */
