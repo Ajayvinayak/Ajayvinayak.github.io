@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f5f7fb;--ink:#14213d;--muted:#52607a;--accent:#2547d0;--on:#fff;--line:#d5dcea}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101a30;--ink:#edf1fa;--muted:#a9b5d0;--accent:#8fa8ff;--on:#101a30;--line:#2b3a5c}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.6 "Source Sans 3",sans-serif}
+main{max-width:860px;margin:auto;padding:64px 24px}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.1}
+h1{font-size:clamp(2.6rem,9vw,5rem);font-weight:800}
+h2{font-size:1.8rem;margin:64px 0 16px}
+a{color:var(--accent)}
+.role{font-size:1.4rem;font-weight:600;margin:12px 0}
+.muted{color:var(--muted);max-width:60ch}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.links a{border:2px solid var(--accent);padding:8px 18px;border-radius:6px;text-decoration:none;font-weight:600}
+.links a:first-child{background:var(--accent);color:var(--on)}
+article{border-top:1px solid var(--line);padding:24px 0}
+iframe{display:block;width:100%;max-width:504px;height:600px;border:1px solid var(--line);margin:12px 0}
+ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+li{border:1px solid var(--line);border-radius:4px;padding:4px 12px}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="name"></h1>
+  <p class="role" id="role"></p>
+  <p class="muted" id="about"></p>
+  <nav class="links" id="links"></nav>
+  <h2>Experience</h2>
+  <div id="experience"></div>
+  <h2>Projects</h2>
+  <div id="projects"></div>
+  <h2>Skills</h2>
+  <ul id="skills"></ul>
+  <h2>Education</h2>
+  <p id="education"></p>
+</main>
+
+<script>
+/* ===== EDIT ONLY THIS PART ===== */
+const me = {
+  name: "Your Name",
+  role: "Your role, e.g. Computer Science student",
+  about: "Two sentences about what you build and what kind of job you are looking for.",
+  github: "https://github.com/your-username",
+  linkedin: "https://linkedin.com/in/your-profile",
+  email: "you@example.com",
+  skills: ["HTML", "CSS", "JavaScript", "Git"],
+  education: "Your degree, your college, year of graduation",
+  experience: [
+    {
+      title: "Your role, company or event",
+      text: "What you did and what you learned.",
+      post: "https://www.linkedin.com/posts/your-post-link",
+      embed: ""  // optional: paste only the src link from LinkedIn's embed code
+    }
+  ],
+  projects: [
+    { title: "Project one", text: "What it does, what you used, and what you did.", link: "https://github.com/your-username/project-one" },
+    { title: "Project two", text: "Mention a result if you have one.", link: "https://github.com/your-username/project-two" },
+    { title: "Project three", text: "A short, clear description.", link: "https://github.com/your-username/project-three" }
+  ]
+};
+/* ===== STOP EDITING ===== */
+
+const $ = id => document.getElementById(id);
+function add(parent, tag, text, href) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  if (href) el.href = href;
+  parent.appendChild(el);
+  return el;
+}
+document.title = me.name + " | Portfolio";
+["name", "role", "about", "education"].forEach(k => $(k).textContent = me[k]);
+add($("links"), "a", "GitHub", me.github);
+add($("links"), "a", "LinkedIn", me.linkedin);
+add($("links"), "a", "Email me", "mailto:" + me.email);
+me.skills.forEach(s => add($("skills"), "li", s));
+me.experience.forEach(x => {
+  const card = add($("experience"), "article", "");
+  add(card, "h3", x.title);
+  add(card, "p", x.text).className = "muted";
+  if (x.embed) {
+    const f = add(card, "iframe", "");
+    f.src = x.embed;
+    f.title = "LinkedIn post: " + x.title;
+  }
+  add(card, "a", "View post on LinkedIn", x.post);
+});
+me.projects.forEach(p => {
+  const card = add($("projects"), "article", "");
+  add(card, "h3", p.title);
+  add(card, "p", p.text).className = "muted";
+  add(card, "a", "View code", p.link);
+});
+</script>
+</body>
+</html>
